@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QualiAuto × Inmersiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08090a;
+  --line:#1e2124;
+  --ink:#f0f0f0;
+  --ink-2:#888;
+  --silver:#b8bec8;
+}
+html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 48px;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,9,10,.85);
+  backdrop-filter:blur(16px);
+}
+@media(max-width:600px){header{padding:20px 24px}}
+
+.logo-inmersiva{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;letter-spacing:.04em;
+  color:var(--ink);
+}
+.logo-inmersiva span{color:var(--silver)}
+
+.logo-quali{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;letter-spacing:.06em;
+  color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.logo-quali .q-mark{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--silver);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--silver);
+  font-family:'Cormorant Garamond',serif;
+}
+
+.sep{color:var(--line);font-size:20px;font-weight:200}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 24px 56px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,7vw,80px);
+  font-weight:300;line-height:1;
+  letter-spacing:-.02em;
+  margin-bottom:20px;
+}
+.hero h1 em{font-style:italic;color:var(--silver)}
+.hero p{
+  font-size:15px;color:var(--ink-2);
+  letter-spacing:.04em;
+  font-weight:300;
+}
+
+/* COVERFLOW */
+.cf-wrapper{width:100%;padding:0 0 20px;overflow:hidden;user-select:none}
+.cf-stage{
+  width:100%;position:relative;height:380px;
+  perspective:1400px;perspective-origin:50% 50%;
+  overflow:hidden;cursor:grab;
+}
+.cf-stage:active{cursor:grabbing}
+.cf-track{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cf-item{
+  position:absolute;width:220px;height:275px;
+  border-radius:8px;overflow:hidden;cursor:pointer;
+  transition:all .5s cubic-bezier(.25,.46,.45,.94);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
+  background:#111;transform-origin:center center;
+}
+.cf-item video{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.cf-item .cf-dimmer{position:absolute;inset:0;background:rgba(0,0,0,.55);transition:opacity .4s;pointer-events:none}
+.cf-item.cf-active .cf-dimmer{opacity:0}
+.cf-item .cf-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 50%)}
+.cf-item .cf-info{position:absolute;bottom:14px;left:14px;right:14px;opacity:0;transition:opacity .4s .1s}
+.cf-item.cf-active .cf-info{opacity:1}
+.cf-info .cf-num{font-size:10px;letter-spacing:.25em;color:var(--silver);text-transform:uppercase;margin-bottom:3px;font-family:'Inter',sans-serif}
+.cf-info .cf-model{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ink);font-style:italic}
+.cf-item.cf-active{cursor:zoom-in}
+.cf-item.cf-active::after{
+  content:'⊕';position:absolute;top:12px;right:12px;
+  font-size:18px;color:rgba(255,255,255,.4);pointer-events:none;
+}
+
+.cf-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:24px}
+.cf-btn{
+  width:40px;height:40px;border:1px solid rgba(184,190,200,.4);
+  background:transparent;color:var(--silver);border-radius:50%;
+  font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-family:serif;
+}
+.cf-btn:hover{background:rgba(184,190,200,.1);border-color:var(--silver)}
+.cf-dots{display:flex;gap:7px;align-items:center}
+.cf-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .3s;cursor:pointer}
+.cf-dot.cf-dot-active{background:var(--silver);width:18px;border-radius:3px}
+.cf-counter{text-align:center;margin-top:12px;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.25);font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* IG MOCKUP */
+.ig-section{padding:96px 24px 80px;text-align:center}
+.ig-label{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--silver);margin-bottom:12px;display:block;
+}
+.ig-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,48px);font-weight:300;
+  margin-bottom:48px;letter-spacing:-.01em;
+}
+.ig-section h2 em{font-style:italic;color:var(--silver)}
+
+.ig-phone{
+  display:inline-block;width:100%;max-width:400px;
+  background:#000;border:1px solid var(--line);border-radius:28px;
+  padding:14px;
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(184,190,200,.08);
+}
+.ig-header-mock{display:flex;align-items:center;gap:12px;padding:6px 4px 14px;border-bottom:1px solid #1a1a1a}
+.ig-avatar-mock{
+  width:52px;height:52px;border-radius:50%;
+  border:2px solid var(--silver);
+  background:linear-gradient(135deg,#1a1d20,#08090a);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ink);flex-shrink:0;
+}
+.ig-handle-mock{flex:1;text-align:left}
+.ig-handle-mock .h-name{font-size:13px;font-weight:500;color:var(--ink)}
+.ig-handle-mock .h-bio{font-size:11px;color:#555;margin-top:2px}
+.ig-stats-mock{display:flex;justify-content:space-around;padding:12px 0;border-bottom:1px solid #1a1a1a;font-size:10px;color:#555}
+.ig-stats-mock strong{display:block;color:var(--ink);font-size:13px;margin-bottom:1px}
+.ig-tabs-mock{display:flex;justify-content:center;padding:10px 0;border-bottom:1px solid #1a1a1a;gap:56px}
+.ig-tabs-mock .t{width:22px;height:22px;display:flex;align-items:center;justify-content:center;opacity:.3;font-size:13px}
+.ig-tabs-mock .t.active{opacity:1}
+.ig-grid-mock{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-top:2px}
+.ig-cell-mock{aspect-ratio:1;background:#111;overflow:hidden;position:relative}
+.ig-cell-mock video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* SPOTLIGHT */
+.cf-spotlight{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.94);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  backdrop-filter:blur(14px);
+}
+.cf-spotlight.open{opacity:1;pointer-events:auto}
+.cf-spotlight-inner{
+  position:relative;width:min(440px,90vw);aspect-ratio:4/5;
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,.9),0 0 0 1px rgba(184,190,200,.18);
+  transform:scale(.88);transition:transform .35s cubic-bezier(.25,.46,.45,.94);
+}
+.cf-spotlight.open .cf-spotlight-inner{transform:scale(1)}
+.cf-spotlight-inner video{width:100%;height:100%;object-fit:cover;display:block}
+.sp-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  z-index:2;transition:background .2s;
+}
+.sp-close:hover{background:rgba(255,255,255,.15)}
+.sp-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;background:rgba(0,0,0,.55);
+  border:1px solid rgba(184,190,200,.3);border-radius:50%;
+  color:var(--silver);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;z-index:2;font-family:serif;
+}
+.sp-nav:hover{background:rgba(184,190,200,.2)}
+.sp-prev{left:10px}.sp-next{right:10px}
+.sp-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:18px 18px 14px;
+  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);z-index:2;
+}
+.sp-label .sp-num{font-size:10px;letter-spacing:.25em;color:var(--silver);text-transform:uppercase;margin-bottom:3px}
+.sp-label .sp-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:#f0f0f0;font-style:italic}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:32px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;letter-spacing:.1em;color:#444;
+}
+@media(max-width:600px){footer{flex-direction:column;gap:12px;text-align:center;padding:24px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-inmersiva">Inmersiva<span>·</span>Automoción</div>
+  <div class="sep">×</div>
+  <div class="logo-quali">
+    <div class="q-mark">Q</div>
+    QualiAuto
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Vuestros coches.<br><em>Otra dimensión.</em></h1>
+  <p>Contenido cinemático generado sobre vuestro propio stock.</p>
+</div>
+
+<!-- COVERFLOW -->
+<div class="cf-wrapper">
+  <div class="cf-stage" id="cfStage">
+    <div class="cf-track" id="cfTrack"></div>
+  </div>
+  <div class="cf-controls">
+    <button class="cf-btn" id="cfPrev">←</button>
+    <div class="cf-dots" id="cfDots"></div>
+    <button class="cf-btn" id="cfNext">→</button>
+  </div>
+  <div class="cf-counter" id="cfCounter">01 / 12</div>
+</div>
+
+<!-- IG MOCKUP -->
+<div class="ig-section">
+  <span class="ig-label">Así se vería vuestro feed</span>
+  <h2>Vuestra próxima semana<br>de <em>publicaciones.</em></h2>
+  <div class="ig-phone">
+    <div class="ig-header-mock">
+      <div class="ig-avatar-mock">Q</div>
+      <div class="ig-handle-mock">
+        <div class="h-name">qualiauto</div>
+        <div class="h-bio">QualiAuto · Tel: 628 869 077</div>
+      </div>
+    </div>
+    <div class="ig-stats-mock">
+      <div><strong>933</strong>publicaciones</div>
+      <div><strong>10,6 mil</strong>seguidores</div>
+      <div><strong>139</strong>seguidos</div>
+    </div>
+    <div class="ig-tabs-mock">
+      <div class="t active">▦</div>
+      <div class="t">▶</div>
+      <div class="t">◉</div>
+    </div>
+    <div class="ig-grid-mock" id="igGrid"></div>
+  </div>
+</div>
+
+<!-- SPOTLIGHT -->
+<div class="cf-spotlight" id="cfSpotlight">
+  <div class="cf-spotlight-inner">
+    <video id="spVideo" muted loop playsinline></video>
+    <button class="sp-close" id="spClose">✕</button>
+    <button class="sp-nav sp-prev" id="spPrev">←</button>
+    <button class="sp-nav sp-next" id="spNext">→</button>
+    <div class="sp-label">
+      <div class="sp-num" id="spNum">Reel · 01</div>
+      <div class="sp-title">Cinemático</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Inmersiva Automoción · inmersiva.es</span>
+  <span>Propuesta exclusiva para QualiAuto</span>
+</footer>
+
+<script>
+(function(){
+  const urls = [
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778753254/Tu_Historia_Mockup_Redes_Sociales_Collage_Marro%CC%81n_Y_Blanco_r4egds.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751976/1_liowty.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751971/2_rszf26.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751966/3_uokz7m.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751960/4_x8mngt.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751952/5_a2bpjf.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751944/6_am6zr8.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751936/7_a2ihq9.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751931/8_nxu7qy.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751927/9_jwu0sh.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751922/10_rtzrke.mp4',
+    'https://res.cloudinary.com/dla6aihxp/video/upload/v1778751918/11_adrljn.mp4'
+  ];
+
+  const track   = document.getElementById('cfTrack');
+  const dotsEl  = document.getElementById('cfDots');
+  const counter = document.getElementById('cfCounter');
+  const stage   = document.getElementById('cfStage');
+  const igGrid  = document.getElementById('igGrid');
+  const spotlight = document.getElementById('cfSpotlight');
+  const spVideo   = document.getElementById('spVideo');
+  const spNum     = document.getElementById('spNum');
+
+  let cur = 0, dragged = false;
+  const items = [];
+
+  // BUILD
+  urls.forEach((src, i) => {
+    const el = document.createElement('div');
+    el.className = 'cf-item';
+    el.innerHTML = `<video src="${src}" muted loop playsinline preload="metadata"></video>
+      <div class="cf-dimmer"></div><div class="cf-overlay"></div>
+      <div class="cf-info">
+        <div class="cf-num">Reel · ${String(i+1).padStart(2,'0')}</div>
+        <div class="cf-model">Cinemático</div>
+      </div>`;
+    el.addEventListener('click', () => { if(!dragged){ i===cur ? openSp(i) : (cur=i, render()); }});
+    track.appendChild(el);
+    items.push(el);
+    const dot = document.createElement('div');
+    dot.className = 'cf-dot';
+    dot.addEventListener('click', () => { cur=i; render(); });
+    dotsEl.appendChild(dot);
+  });
+
+  // IG GRID — primeros 9
+  urls.slice(0,9).forEach(src => {
+    const cell = document.createElement('div');
+    cell.className = 'ig-cell-mock';
+    cell.innerHTML = `<video src="${src}" muted loop playsinline preload="metadata" autoplay></video>`;
+    igGrid.appendChild(cell);
+  });
+
+  // RENDER
+  function render(){
+    items.forEach((el,i)=>{
+      const off=i-cur, abs=Math.abs(off), sign=Math.sign(off)||1, active=off===0;
+      el.classList.toggle('cf-active',active);
+      if(abs>3){el.style.opacity='0';el.style.pointerEvents='none';el.querySelector('video').pause();return;}
+      const tx=sign*(abs*195+(abs>0?16:0)), tz=-abs*130, ry=-sign*Math.min(abs*28,55);
+      const sc=active?1.1:Math.max(0.7,1-abs*0.13);
+      el.style.transform=`translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+      el.style.opacity=String(Math.max(0.22,1-abs*0.25));
+      el.style.zIndex=String(10-abs);
+      el.style.pointerEvents='auto';
+      el.style.cursor=active?'zoom-in':'pointer';
+      const v=el.querySelector('video');
+      if(active){v.play().catch(()=>{});el.style.borderColor='rgba(184,190,200,.7)';el.style.boxShadow='0 30px 80px rgba(0,0,0,.8),0 0 0 1px rgba(184,190,200,.25)';}
+      else{v.pause();el.style.borderColor='rgba(255,255,255,.06)';el.style.boxShadow='0 16px 40px rgba(0,0,0,.6)';}
+    });
+    dotsEl.querySelectorAll('.cf-dot').forEach((d,i)=>d.classList.toggle('cf-dot-active',i===cur));
+    counter.textContent=String(cur+1).padStart(2,'0')+' / '+String(urls.length).padStart(2,'0');
+  }
+
+  function go(d){cur=(cur+d+urls.length)%urls.length;render();}
+  document.getElementById('cfPrev').addEventListener('click',()=>go(-1));
+  document.getElementById('cfNext').addEventListener('click',()=>go(1));
+
+  // DRAG
+  let dx0=0;
+  stage.addEventListener('mousedown',e=>{dx0=e.clientX;dragged=false;});
+  window.addEventListener('mousemove',e=>{if(dx0&&Math.abs(e.clientX-dx0)>8)dragged=true;});
+  window.addEventListener('mouseup',e=>{if(!dx0)return;const d=e.clientX-dx0;if(dragged&&Math.abs(d)>40)go(d<0?1:-1);dx0=0;});
+
+  // TOUCH
+  let t0=null;
+  stage.addEventListener('touchstart',e=>{t0=e.touches[0].clientX;dragged=false;});
+  stage.addEventListener('touchmove',e=>{if(t0&&Math.abs(e.touches[0].clientX-t0)>8)dragged=true;});
+  stage.addEventListener('touchend',e=>{if(!t0)return;const d=e.changedTouches[0].clientX-t0;if(Math.abs(d)>40)go(d<0?1:-1);t0=null;});
+
+  // SPOTLIGHT
+  function openSp(i){
+    spVideo.src=urls[i];spNum.textContent='Reel · '+String(i+1).padStart(2,'0');
+    spVideo.play().catch(()=>{});spotlight.classList.add('open');
+    document.body.style.overflow='hidden';spotlight._i=i;
+  }
+  function closeSp(){spotlight.classList.remove('open');spVideo.pause();spVideo.src='';document.body.style.overflow='';}
+  function spGo(d){const i=((spotlight._i+d)+urls.length)%urls.length;cur=i;render();openSp(i);}
+  document.getElementById('spClose').addEventListener('click',closeSp);
+  document.getElementById('spPrev').addEventListener('click',()=>spGo(-1));
+  document.getElementById('spNext').addEventListener('click',()=>spGo(1));
+  spotlight.addEventListener('click',e=>{if(e.target===spotlight)closeSp();});
+  document.addEventListener('keydown',e=>{
+    if(spotlight.classList.contains('open')){if(e.key==='Escape')closeSp();if(e.key==='ArrowLeft')spGo(-1);if(e.key==='ArrowRight')spGo(1);return;}
+    if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);
+  });
+
+  // IntersectionObserver para IG grid
+  document.querySelectorAll('.ig-cell-mock video').forEach(v=>{
+    new IntersectionObserver(entries=>{entries.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause();});},{threshold:0.2}).observe(v);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
